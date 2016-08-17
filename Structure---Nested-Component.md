@@ -1,18 +1,19 @@
-`@Component({`
-    `selector: "toh-app",`
-    `template: ``
-        `<div><toh-nav></toh-nav></div>`
-        `<div id="page-wrapper">`
-            `<router-outlet></router-outlet>`
-        `</div>`
-    ``,`
-    `directives: [ROUTER_DIRECTIVES],`
-    `providers: [ROUTER_PROVIDERS]`
-`})`
-`export class AppComponent implements OnInit {`
+```
+@Component({
+    selector: "toh-app",
+    template: `
+        <div><toh-nav></toh-nav></div>`
+        <div id="page-wrapper">`
+            <router-outlet></router-outlet>`
+        </div>
+    `,
+    directives: [ROUTER_DIRECTIVES],
+    providers: [ROUTER_PROVIDERS]
+})
+export class AppComponent implements OnInit {
 
-`}`
-
+}
+```
 Consider the code pcs above. We're defining an AppComponent as our root Component.
 1. First of all, We'll put a <toh-app> in our index.html. This will be the host page of AppComponent.
 `<body>`
@@ -49,6 +50,7 @@ For all those direct nested component, this is the most simple way.
 `}`
 
 3. Now we should put the NavComponent into the Host Component(AppComponent here), as below:
+
 `@Component({`
     `selector: "toh-app",`
     `template: ``
@@ -57,4 +59,5 @@ For all those direct nested component, this is the most simple way.
     `directives: [ROUTER_DIRECTIVES, NavComponent],`
     `providers: [ROUTER_PROVIDERS]`
 `})`
+
 Remember, every Component is a Directive. No wonder we need put it in the directives array here.
